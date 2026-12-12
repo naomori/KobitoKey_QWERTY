@@ -38,8 +38,8 @@
     combos {
         compatible = "zmk,combos";
 
-        // roBaish と同じ 10 個。どれも通常（0）と自動マウス（3）のレイヤーだけで効く
-        // Esc と入力切り替えは、ほかのキーの直後 150ms 以内は効かない（打鍵中の誤爆よけ。"we"・"action" の io など）
+        // roBaish と同じ 10 個と、画面だけ消す 1 個（2026-12-13）。どれも通常（0）と自動マウス（3）のレイヤーだけで効く
+        // Esc と入力切り替えと画面消しは、ほかのキーの直後 150ms 以内は効かない（打鍵中の誤爆よけ。"we"・"action" の io など）
         // Tab と記号はガードなし。打った直後に続けて出したいため（補完の Tab、ローマ字の「ー」、閉じの ` など）
 
         // Esc。左は W+E、右は I+O
@@ -108,6 +108,16 @@
             bindings = <&kp MINUS>;
             key-positions = <26 27>;
             layers = <0 3>;
+        };
+
+        // 画面だけ消す（⌃⌥⌘D。Hammerspoon が 1 秒待って pmset displaysleepnow）。左右の親指 内（` と =）を同時に押す
+        // システムのレイヤーの D と同じキー。roBaish の layer_6 + D のように、2 キーで押せるようにした（2026-12-13）
+        // ` と = は長押しで NUM に入るキー。片方を押したまま数字を打つ使い方では、同時押しにならない
+        display_sleep {
+            bindings = <&kp LC(LA(LG(D)))>;
+            key-positions = <34 35>;
+            layers = <0 3>;
+            require-prior-idle-ms = <150>;
         };
     };
 
