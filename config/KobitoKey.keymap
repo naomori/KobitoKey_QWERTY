@@ -177,7 +177,7 @@
             label = "PREV_TERM";
         };
 
-        // FUNCTION の Z・X・C・V と左の親指 外（TH1）: prefix C-t のあとに w・D・C・g b・o を送る（2026-12-21。roBaish と同じ）
+        // FUNCTION の Z・X・C・V と左の親指 外（TH1）: prefix C-t のあとに w・D・C・g b・A を送る（2026-12-21。左の親指は 2026-12-22 に o から A へ。roBaish と同じ）
         // 頭の英数（LANG2）は、かなの入力中でも C-t のあとの字が IME に取られないようにするため（上の6つも同じ）
         ct_w: ct_w {
             compatible = "zmk,behavior-macro";
@@ -207,11 +207,11 @@
             label = "CT_G_B";
         };
 
-        ct_o: ct_o {
+        ct_shift_a: ct_shift_a {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LANG2 &kp LC(T) &kp O>;
-            label = "CT_O";
+            bindings = <&kp LANG2 &kp LC(T) &kp LS(A)>;
+            label = "CT_SHIFT_A";
         };
 
         // NUM の Q: prefix C-t のあとに q を送る（2026-12-21。前は ⌃。⌃ は ARROW の Q にもある）
@@ -220,6 +220,21 @@
             #binding-cells = <0>;
             bindings = <&kp LANG2 &kp LC(T) &kp Q>;
             label = "CT_Q";
+        };
+
+        // NUM の R・T: prefix C-t のあとに T・W を送る（2026-12-22。前は ⌘⌃Esc と ⇧⌘5）
+        ct_shift_t: ct_shift_t {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp LS(T)>;
+            label = "CT_SHIFT_T";
+        };
+
+        ct_shift_w: ct_shift_w {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp LS(W)>;
+            label = "CT_SHIFT_W";
         };
     };
 
@@ -265,13 +280,13 @@
 &kp LS(N1)      &kp LS(N2)      &kp LS(N3)        &kp LS(N4)      &kp LS(N5)         &kp RS(N6)        &kp RS(N7)       &kp RS(N8)     &kp RS(N9)  &kp RS(N0)
 &kp COLON       &kp TILDE       &kp PLUS          &kp UNDERSCORE  &kp PIPE           &kp BACKSLASH     &kp MINUS        &kp EQUAL      &kp GRAVE   &kp SEMICOLON
 &ct_w           &ct_shift_d     &ct_shift_c       &ct_g_b         &kp DOUBLE_QUOTES  &kp SINGLE_QUOTE  &kp RIGHT_SHIFT  &kp LBKT       &kp RBKT    &kp RIGHT_SHIFT
-&trans          &trans          &ct_o             &kp SPACE       &lt_slow 2 GRAVE   &lt_slow 2 EQUAL  &kp BACKSPACE    &trans         &trans      &trans
+&trans          &trans          &ct_shift_a       &kp SPACE       &lt_slow 2 GRAVE   &lt_slow 2 EQUAL  &kp BACKSPACE    &trans         &trans      &trans
             >;
         };
 
         NUM {
             bindings = <
-&ct_q             &kp LC(LS(TAB))          &kp LC(TAB)         &kp LG(LC(ESCAPE))  &kp LS(LG(N5))  &kp PERIOD  &kp N7            &kp N8         &kp N9          &kp N0
+&ct_q             &kp LC(LS(TAB))          &kp LC(TAB)         &ct_shift_t         &ct_shift_w     &kp PERIOD  &kp N7            &kp N8         &kp N9          &kp N0
 &kp LA(LG(C))     &kp LG(V)                &kp LG(C)           &kp LG(SPACE)       &kp LG(LS(C))   &kp MINUS   &kp N4            &kp N5         &kp N6          &to_copymode
 &prev_term        &kill_pane               &create_term        &next_term          &kp LG(LS(V))   &kp N0      &kp N1            &kp N2         &kp N3          &paste
 &trans            &kp LC(LA(KP_NUMBER_0))  &kp LG(LC(LS(N4)))  &kp SPACE           &kp LS(LA(F))   &trans      &lt_slow 1 BACKSPACE  &kp BACKSPACE  &kp RA(RETURN)  &kp RIGHT_COMMAND
