@@ -16,8 +16,9 @@
 // roBaish の 43 キーとの違い
 //   クリック: 薬指の下（左＝左クリック、右＝右クリック）と、MOUSE の U・I・O
 //   スクロール: 専用のキーはない（左のボール）
-//   内側の4キー（` = ! -）: ! - は親指 外、` = は親指 内のタップ。H の左の長押し（⌥）は、通常のレイヤーにはない
+//   内側の4キー（` = ! -）: ! = は親指 外、` - は親指 内のタップ。H の左の長押し（⌥）は、通常のレイヤーにはない
 //   親指 外（TH1）と 中（TH2）は、2026-12-12 に長押しごと入れ替えた。外＝!・-、中＝⇧/Space・⇧/BS（roBaish の TH2 と同じ）
+//   右手の 外（TH1）と 内（TH3）は、2026-12-29 にタップだけを入れ替えた。外＝=（長押しなし）、内＝-（長押しは NUM のまま）
 //   FUNCTION（記号）には、B・N の長押しで入る（2026-12-12。前は親指 中 の !・- の長押し。b・n は 11-17 から親指で押している）
 //   経過: 11-17 に 外 と 中 のタップだけを入れ替え、同じ日に 5 月の並び（外＝⇧/Space・⇧/BS、中＝記号/!・記号/-）に戻した
 //   かな・英数: 専用のキーはない（S+D・K+L の combo）
@@ -110,9 +111,9 @@
             layers = <0 3>;
         };
 
-        // 画面だけ消す（⌃⌥⌘D。Hammerspoon が 1 秒待って pmset displaysleepnow）。左右の親指 内（` と =）を同時に押す
+        // 画面だけ消す（⌃⌥⌘D。Hammerspoon が 1 秒待って pmset displaysleepnow）。左右の親指 内（` と -）を同時に押す
         // システムのレイヤーの D と同じキー。roBaish の layer_6 + D のように、2 キーで押せるようにした（2026-12-13）
-        // ` と = は長押しで NUM に入るキー。片方を押したまま数字を打つ使い方では、同時押しにならない
+        // ` と - は長押しで NUM に入るキー。片方を押したまま数字を打つ使い方では、同時押しにならない
         display_sleep {
             bindings = <&kp LC(LA(LG(D)))>;
             key-positions = <34 35>;
@@ -127,7 +128,7 @@
         // FUNCTION（記号）と NUM（数字）の両方に入っている間、SYS（システム）に入る
         // 左の 内（`・NUM）を先に押して、右の 中（BS。NUM では 0.2 秒以上で FUNCTION）を 0.2 秒以上（今までと同じ動き）
         // 2026-12-12 から ` が先（右の 中 が ⇧/BS になり、先に押すと ⇧ になるため）
-        // B・N（FUNCTION）を先に押したときは、` か = を 0.2 秒以上
+        // B・N（FUNCTION）を先に押したときは、` か - を 0.2 秒以上
         sys {
             if-layers = <1 2>;
             then-layer = <5>;
@@ -252,6 +253,17 @@
             bindings = <&mo>, <&kp>;
         };
 
+        // 右の親指 内（TH3）の - のキー。長押しで NUM（数字）（2026-12-29）
+        // 次のキーを押して離すまで長押しにならない（2026-12-12 まで 親指 中 にあった !・- と同じ判定）
+        // 速く打って、- を離す前に次の字を押しても、- のまま（ローマ字の「ー」や、コマンドの -x など。&lt だと NUM のキーになる）
+        lt_bal: lt_bal {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+
         // SYS に入る2本目の親指キー。0.2 秒以上押したままにしたときだけレイヤーに入る
         // NUM の中で BS を打ってすぐ数字を打っても、SYS の BT 切り替えに当たらないようにするため
         lt_slow: lt_slow {
@@ -271,7 +283,7 @@
 &kp Q         &kp W      &kp E                 &kp R              &mt LEFT_COMMAND T  &mt RIGHT_COMMAND Y  &kp U        &kp I                &kp O      &kp P
 &kp A         &kp S      &kp D                 &kp F              &kp G               &kp H                &kp J        &kp K                &kp L      &kp RETURN
 &kp Z         &kp X      &kp C                 &mt LCTRL V        &lt_bn 1 B          &lt_bn 1 N           &mt RCTRL M  &kp COMMA            &kp DOT    &kp SLASH
-&lt 4 ESCAPE  &mkp LCLK  &kp EXCLAMATION       &mt LEFT_SHIFT SPACE  &lt 2 GRAVE     &lt 2 EQUAL          &mt RSHFT BACKSPACE  &kp MINUS    &mkp RCLK  &lt 4 TAB
+&lt 4 ESCAPE  &mkp LCLK  &kp EXCLAMATION       &mt LEFT_SHIFT SPACE  &lt 2 GRAVE     &lt_bal 2 MINUS      &mt RSHFT BACKSPACE  &kp EQUAL    &mkp RCLK  &lt 4 TAB
             >;
         };
 
@@ -280,7 +292,7 @@
 &kp LS(N1)      &kp LS(N2)      &kp LS(N3)        &kp LS(N4)      &kp LS(N5)         &kp RS(N6)        &kp RS(N7)       &kp RS(N8)     &kp RS(N9)  &kp RS(N0)
 &kp COLON       &kp TILDE       &kp PLUS          &kp UNDERSCORE  &kp PIPE           &kp BACKSLASH     &kp MINUS        &kp EQUAL      &kp GRAVE   &kp SEMICOLON
 &ct_w           &ct_shift_d     &ct_shift_c       &ct_g_b         &kp DOUBLE_QUOTES  &kp SINGLE_QUOTE  &kp RIGHT_SHIFT  &kp LBKT       &kp RBKT    &kp RIGHT_SHIFT
-&trans          &trans          &ct_shift_a       &kp SPACE       &lt_slow 2 GRAVE   &lt_slow 2 EQUAL  &kp BACKSPACE    &trans         &trans      &trans
+&trans          &trans          &ct_shift_a       &kp SPACE       &lt_slow 2 GRAVE   &lt_slow 2 MINUS  &kp BACKSPACE    &trans         &trans      &trans
             >;
         };
 
