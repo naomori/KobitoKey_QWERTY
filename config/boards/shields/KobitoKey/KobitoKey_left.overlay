@@ -37,7 +37,9 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        cpi = <200>; /* センサー感度 */
+        /* センサーの初期値（RES_STEP=0x86：SWAP_XY・CPI 1200）と同じ値にする。電源の瞬断でセンサーだけが初期値に戻っても、向きと速さが変わらない（2027-01-01） */
+        cpi = <1200>;
+        swap-xy;
 
 
         evt-type = <INPUT_EV_REL>;
@@ -51,7 +53,7 @@
         compatible = "zmk,input-processor-sensor-rotation";
         status = "okay";
         #input-processor-cells = <0>;
-        rotation-angle = <(-24)>;
+        rotation-angle = <65>; /* 前の −25°（−24 と書いて 5° 刻みで −25）に、swap-xy で回った 90° を足した */
     };
 
     sensor_rotation_right: sensor-rotation-right {
@@ -69,8 +71,8 @@
     input-processors =
             <&sensor_rotation_left>,
             <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>, /* 横に回す→縦スクロール、縦に回す→横スクロール（2026-12-03）。回転のあとに置く。右へ回すと上・上へ回すと左（本人が確かめた） */
-            <&zip_x_scaler 1 15>, /* 縦に回した分＝横スクロール。作者の設定は 0 1（横スクロールを出さない） */
-            <&zip_y_scaler 1 15>,
+            <&zip_x_scaler 1 90>, /* 縦に回した分＝横スクロール。作者の設定は 0 1（横スクロールを出さない） */
+            <&zip_y_scaler 1 90>, /* CPI 200・1/15 と同じ速さ */
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
